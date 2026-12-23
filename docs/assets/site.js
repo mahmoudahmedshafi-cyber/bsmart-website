@@ -61,12 +61,13 @@ if(front)c=mix(c,rg.rgb*.98,rg.a);gl_FragColor=vec4(c,1.);}`;
     setTimeout(ready, 30);
   }
   let mx = 0, my = 0, tx = 0, ty = 0;
-  hero.addEventListener('pointermove', e => { tx = e.clientX / W * 2 - 1; ty = 1 - e.clientY / H * 2; });
+  size(); // لازم المقاس يتعرف قبل أول حركة ماوس
+  hero.addEventListener('pointermove', e => { if (!W || !H) return; tx = e.clientX / W * 2 - 1; ty = 1 - e.clientY / H * 2; });
   const frame = ms => {
     raf = 0;
     // لو الجهاز ضعيف نقلل دقة الكوكب بدل ما الحركة تقطّع
     if (u && was && ms - was < 400) { slow = ms - was > 30 ? slow + 1 : Math.max(0, slow - 1); if (slow > 25 && q > .4) { q *= .7; slow = 0; size(); } } was = ms;
-    const t = ms / 1000 + 20, z = 1 + Math.min(scrollY / H, 1) * .35; mx += (tx - mx) * .05; my += (ty - my) * .05;
+    const t = ms / 1000 + 20, z = 1 + Math.min(scrollY / (H || 1), 1) * .35; mx += (tx - mx) * .05; my += (ty - my) * .05;
     const px = cx + mx * 14, py = cy - my * 10, k = cv.width / W;
     if (u) { gl.uniform2f(u.r, cv.width, cv.height); gl.uniform3f(u.p, px * k, cv.height - py * k, R * z * k); gl.uniform1f(u.t, t); gl.uniform2f(u.m, mx * 2, my * 2); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     sats.forEach((a, i) => {

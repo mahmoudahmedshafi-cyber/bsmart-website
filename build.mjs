@@ -3,6 +3,7 @@
 import { writeFileSync as w, copyFileSync as cp } from 'node:fs';
 import { logo, icon } from './src/logo.mjs'; import * as S from './src/scenes.mjs';
 import { contact as c, services, steps, faq } from './src/content.mjs';
+const ver = Date.now().toString(36);
 const preview = process.argv.includes('--preview'), site = 'https://mahmoudahmedshafi-cyber.github.io/bsmart-website/';
 const wa = t => `https://wa.me/${c.wa}?text=${encodeURIComponent(t)}`;
 const waIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14c-.2.7-1.4 1.300-2 1.400-.5.1-1.100.1-1.800-.1a15 15 0 0 1-6.300-5.600c-.7-1-1.100-2.100-1.100-3.100 0-1.100.6-1.700.8-1.900.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.200 0 .3 0 .5l-.8 1c-.2.2-.2.4 0 .7a8 8 0 0 0 3.600 3.100c.3.1.5.1.6-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.1.5.200.5.300.1.2.1.700-.1 1.300Z"/></svg>`;
@@ -18,7 +19,7 @@ const page = (file, title, desc, body, base = '') => w(`docs/${file}`, `<!doctyp
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${site}assets/og.png"><meta property="og:url" content="${site}${file === 'index.html' ? '' : file}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=${ver}"></head><body>
 <a class="skip" href="#main">روح للمحتوى</a>
 <header class="top"><a class="brand" href="index.html" aria-label="B.Smart، الصفحة الرئيسية">${logo('lg1')}</a>
 <nav id="nav" aria-label="القائمة">${nav.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
@@ -26,7 +27,7 @@ ${btn('أهلًا B.Smart، عندي استفسار', 'واتساب', 'small')}<
 <main id="main">${body}</main>
 <footer class="band"><div class="wrap foot"><div>${logo('lg2')}<p>سوفت وير وأنظمة ذكية للمصانع والشركات.</p></div>
 <nav aria-label="روابط الخدمات">${services.map(s => `<a href="${s.id}.html">${s.name}</a>`).join('')}</nav>${contacts}</div><p class="wrap copy">© ${new Date().getFullYear()} B.Smart</p></footer>
-<script src="assets/site.js" defer></script></body></html>`);
+<script src="assets/site.js?v=${ver}" defer></script></body></html>`);
 
 const form = `<form id="order" class="order"><h3>ابعت طلبك</h3>
 <label for="o-name">اسمك</label><input id="o-name" name="name" autocomplete="name" required>
