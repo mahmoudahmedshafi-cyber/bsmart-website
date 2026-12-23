@@ -74,5 +74,5 @@ footer{background:var(--deep);color:#fff;padding-block:56px 28px!important}.foot
 @media(max-width:860px){
 .two,.svc,.svc.flip,.detail,.foot{grid-template-columns:minmax(0,1fr)}.svc.flip .stage{order:0}
 #menu{display:block}.top{gap:12px}.top .small{margin-inline-start:auto}.top nav{position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:var(--night);padding:8px max(5vw,18px) 20px;display:none}.top nav.on{display:flex}.top nav a{padding:13px 0;font-size:18px}
-.hero{height:auto;min-height:max(100svh,760px);max-height:none;background:radial-gradient(circle at 50% 78%,#2b56c8 0 24%,#1b1633 50%)}.herotext{justify-content:flex-start;padding-top:104px;min-height:760px}.herotext>*,.herotext p{max-width:none}.orbit a{font-size:14px;padding:7px 12px}
+.hero{height:auto;min-height:100svh;max-height:none;background:radial-gradient(circle at 50% 78%,#2b56c8 0 24%,#1b1633 50%)}.herotext{justify-content:flex-start;padding-top:104px;height:auto;min-height:100svh;padding-bottom:calc(min(70.2vw,371px) + 160px)}.herotext .btn{padding-inline:16px;font-size:16px}.herotext>*,.herotext p{max-width:none}.orbit a{font-size:14px;padding:7px 12px}
 .path{grid-template-columns:minmax(0,1fr);gap:28px}.path::before{inset:0 11px 0 auto;width:6px;height:auto;animation:none}.path li{padding:0 50px 0 0}}
